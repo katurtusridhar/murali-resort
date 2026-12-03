@@ -1,116 +1,164 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MapHero from "@/components/sections/MapHero";
 import Enquiry from "@/components/sections/Enquiry";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Contact & Enquiries — Directions, Phone & WhatsApp",
+  description:
+    "Contact Murali Resort in Poranki, Vijayawada for wedding, reception, and corporate event enquiries. Call +91 95025 07999 or +91 94408 83676, message via WhatsApp, or get live driving directions.",
+  alternates: {
+    canonical: "/contact",
+  },
+};
 
 export default function ContactPage() {
   return (
-    <main className="relative min-h-screen bg-transparent">
+    <main className="relative min-h-screen bg-[#F7F3EB] text-[#14171A]">
       <Navbar />
 
       <MapHero />
 
-      <div className="relative py-14 sm:py-20 md:py-28 overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16 items-start relative z-20">
-          
-          {/* Left Column: Contact Information Card sitting strictly at z-20 */}
-          <div className="lg:col-span-1 bg-white/95 backdrop-blur-md p-5 sm:p-8 md:p-10 rounded-2xl shadow-xl border border-stone-200/80 space-y-8 sm:space-y-10 relative z-20">
+      <section className="relative py-14 sm:py-20 md:py-24 overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-7xl grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Verified Contact Information */}
+          <div className="lg:col-span-1 bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-[#D8BF8A]/35 space-y-8">
             <div>
-              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-stone-400 block mb-2 sm:mb-3">Concierge Desk</span>
-              <h2 className="text-2xl sm:text-3xl font-serif text-premium-dark mb-3 sm:mb-4">Contact Information</h2>
-              <p className="text-stone-600 text-sm leading-relaxed font-light">
-                Whether you are ready to book or exploring bespoke options, our dedicated events team is here to assist you.
+              <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#734D1B] block mb-2">
+                Concierge Desk
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-serif text-[#081E18] mb-3">
+                Contact Information
+              </h2>
+              <p className="text-[#4E565D] text-sm leading-relaxed font-light">
+                All date availability checks, site tours, and bespoke venue arrangements are handled directly by our Vijayawada hospitality team.
               </p>
             </div>
 
-            <div className="space-y-6 pt-4 border-t border-stone-100">
+            <div className="space-y-6 pt-5 border-t border-stone-200/80">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border border-stone-200 bg-stone-50 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin size={18} className="text-stone-900" />
+                <div className="w-11 h-11 rounded-full border border-[#D8BF8A]/40 bg-[#F7F3EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin size={18} className="text-[#081E18]" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-premium-dark mb-1">Location</h3>
-                  <p className="text-stone-500 text-xs leading-relaxed">Survey No - 134, Poranki-Nidamanuru<br />Poranki, Vijayawada, AP 521137</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border border-stone-200 bg-stone-50 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
-                  <Phone size={18} className="text-stone-900" />
-                </div>
-                <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-premium-dark mb-1">Direct Lines</h3>
-                  <div className="flex flex-col text-stone-500 text-xs">
-                    <a href="tel:+919502507999" className="py-1 inline-flex items-center min-h-[32px] hover:text-stone-900 transition-colors">+91 9502507999</a>
-                    <a href="tel:+919440883636" className="py-1 inline-flex items-center min-h-[32px] hover:text-stone-900 transition-colors">+91 9440883636</a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border border-stone-200 bg-stone-50 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
-                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-                </div>
-                <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-premium-dark mb-1">WhatsApp</h3>
-                  <a 
-                    href="https://wa.me/919502507999?text=Hello%20Murali%20Resort,%20I%20would%20like%20to%20enquire%20about%20booking%20an%20event."
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#081E18] mb-1">
+                    Address
+                  </h3>
+                  <p className="text-[#4E565D] text-xs leading-relaxed mb-2">
+                    {siteConfig.address.formatted}
+                  </p>
+                  <a
+                    href={siteConfig.mapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-1 inline-flex items-center min-h-[32px] text-stone-500 text-xs leading-relaxed hover:text-[#25D366] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#734D1B] hover:text-[#081E18] transition-colors"
                   >
-                    +91 9502507999
+                    <span>Open Google Maps</span>
+                    <ExternalLink size={11} />
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border border-stone-200 bg-stone-50 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
-                  <Mail size={18} className="text-stone-900" />
+                <div className="w-11 h-11 rounded-full border border-[#D8BF8A]/40 bg-[#F7F3EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <Phone size={18} className="text-[#081E18]" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-premium-dark mb-1">Email</h3>
-                  <div className="flex flex-col text-stone-500 text-xs">
-                    <a href="mailto:info@muraliresort.com" className="py-1 inline-flex items-center min-h-[32px] hover:text-stone-900 transition-colors">info@muraliresort.com</a>
-                    <a href="mailto:events@muraliresort.com" className="py-1 inline-flex items-center min-h-[32px] hover:text-stone-900 transition-colors">events@muraliresort.com</a>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#081E18] mb-1">
+                    Direct Phone Lines
+                  </h3>
+                  <div className="flex flex-col text-[#4E565D] text-sm">
+                    <a
+                      href={`tel:${siteConfig.phones.primary}`}
+                      className="py-1 inline-flex items-center min-h-[36px] hover:text-[#081E18] font-medium transition-colors"
+                    >
+                      {siteConfig.phones.displayPrimary}
+                    </a>
+                    <a
+                      href={`tel:${siteConfig.phones.secondary}`}
+                      className="py-1 inline-flex items-center min-h-[36px] hover:text-[#081E18] font-medium transition-colors"
+                    >
+                      {siteConfig.phones.displaySecondary}
+                    </a>
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-full border border-stone-200 bg-stone-50 shadow-sm flex items-center justify-center shrink-0 mt-0.5">
-                  <Clock size={18} className="text-stone-900" />
+                <div className="w-11 h-11 rounded-full border border-[#D8BF8A]/40 bg-[#F7F3EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-premium-dark mb-1">Operating Hours</h3>
-                  <p className="text-stone-500 text-xs leading-relaxed">Mon - Sun: 9:00 AM - 8:00 PM</p>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#081E18] mb-1">
+                    WhatsApp
+                  </h3>
+                  <a
+                    href={siteConfig.whatsapp.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-1 inline-flex items-center min-h-[36px] text-[#4E565D] text-sm font-medium hover:text-[#15803d] transition-colors"
+                  >
+                    Message {siteConfig.phones.displayPrimary}
+                  </a>
+                </div>
+              </div>
+
+              {siteConfig.email && (
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-full border border-[#D8BF8A]/40 bg-[#F7F3EB] flex items-center justify-center shrink-0 mt-0.5">
+                    <Mail size={18} className="text-[#081E18]" />
+                  </div>
+                  <div>
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#081E18] mb-1">
+                      Email
+                    </h3>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="py-1 inline-flex items-center min-h-[36px] text-[#4E565D] text-sm hover:text-[#081E18] transition-colors"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex items-start gap-4">
+                <div className="w-11 h-11 rounded-full border border-[#D8BF8A]/40 bg-[#F7F3EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <Clock size={18} className="text-[#081E18]" />
+                </div>
+                <div>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#081E18] mb-1">
+                    Visiting Hours
+                  </h3>
+                  <p className="text-[#4E565D] text-xs leading-relaxed">
+                    {siteConfig.operatingHours}
+                  </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Enquiry Form Card sitting strictly at z-20 */}
-          <div className="lg:col-span-2 relative z-20">
-            <Suspense fallback={<div className="h-[600px] flex items-center justify-center italic text-stone-500">Loading form...</div>}>
+          {/* Right Column: Validated Enquiry Form */}
+          <div className="lg:col-span-2">
+            <Suspense
+              fallback={
+                <div className="h-[520px] bg-white rounded-2xl border border-stone-200 flex items-center justify-center italic text-[#4E565D]">
+                  Loading enquiry form...
+                </div>
+              }
+            >
               <Enquiry standalone={false} />
             </Suspense>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Footer: Ghost Fibers extend seamlessly through the footer */}
-      <div className="relative overflow-hidden">
-        {/* Dark canvas layer at z-0 behind GhostFibers at z-5 */}
-        <div className="absolute inset-0 z-0 bg-[#0C0F12] pointer-events-none" aria-hidden="true" />
-
-        {/* Transparent footer content at z-20 */}
-        <div className="relative z-20">
-          <Footer transparent={true} />
-        </div>
-      </div>
+      <Footer />
     </main>
   );
 }

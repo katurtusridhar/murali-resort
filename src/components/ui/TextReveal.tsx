@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, Variants } from "motion/react";
+import { motion, useReducedMotion, Variants } from "motion/react";
 
 interface TextRevealProps {
   text: string;
@@ -9,29 +9,45 @@ interface TextRevealProps {
   as?: "h1" | "h2" | "h3";
 }
 
-export default function TextReveal({ text, className = "", delay = 0, as = "h2" }: TextRevealProps) {
+export default function TextReveal({
+  text,
+  className = "",
+  delay = 0,
+  as = "h2",
+}: TextRevealProps) {
+  const reduced = useReducedMotion();
   const lines = text.split("\n");
 
+  if (reduced) {
+    const PlainTag = as;
+    return (
+      <PlainTag className={className}>
+        {lines.map((line, i) => (
+          <span key={i} className="block">
+            {line}
+          </span>
+        ))}
+      </PlainTag>
+    );
+  }
+
   const container: Variants = {
-    hidden: { opacity: 0 },
-    visible: (i = 1) => ({
+    hidden: { opacity: 0.01 },
+    visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.03, delayChildren: delay * i },
-    }),
+      transition: { staggerChildren: 0.02, delayChildren: delay },
+    },
   };
 
   const child: Variants = {
     visible: {
       opacity: 1,
       y: 0,
-      rotate: 0,
-      transition: { type: "spring", damping: 20, stiffness: 100 },
+      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
     },
     hidden: {
-      opacity: 0,
-      y: "100%",
-      rotate: 5,
-      transition: { type: "spring", damping: 20, stiffness: 100 },
+      opacity: 0.01,
+      y: "55%",
     },
   };
 
@@ -42,7 +58,7 @@ export default function TextReveal({ text, className = "", delay = 0, as = "h2" 
       variants={container}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-10%" }}
+      viewport={{ once: true, amount: 0.05 }}
       className={`flex flex-wrap ${className}`}
       aria-label={text}
     >
@@ -51,16 +67,10 @@ export default function TextReveal({ text, className = "", delay = 0, as = "h2" 
           <span key={lineIndex} className="flex flex-wrap w-full">
             {line.split(" ").map((word, wordIndex) => (
               <span key={wordIndex} className="inline-block whitespace-nowrap">
-                <span style={{ display: "inline-block", overflow: "hidden" }}>
-                  {word.split("").map((char, charIndex) => (
-                    <motion.span
-                      key={charIndex}
-                      variants={child}
-                      style={{ display: "inline-block", originY: 1 }}
-                    >
-                      {char}
-                    </motion.span>
-                  ))}
+                <span className="inline-block overflow-hidden">
+                  <motion.span variants={child} className="inline-block">
+                    {word}
+                  </motion.span>
                 </span>
                 <span className="inline-block">&nbsp;</span>
               </span>
