@@ -1,4 +1,5 @@
-const { chromium } = require('playwright');
+import fs from 'node:fs';
+import { chromium } from 'playwright';
 
 const BASE_URL = 'http://localhost:3000';
 
@@ -306,7 +307,7 @@ async function runQualityGate() {
 
 runQualityGate()
   .then(res => {
-    require('fs').writeFileSync('design_audit/quality_gate_evidence.json', JSON.stringify(res, null, 2));
+    fs.writeFileSync('design_audit/quality_gate_evidence.json', JSON.stringify(res, null, 2));
     process.exit(0);
   })
   .catch(err => {

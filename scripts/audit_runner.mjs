@@ -1,7 +1,9 @@
-const { chromium } = require('playwright');
-const { AxeBuilder } = require('@axe-core/playwright');
-const fs = require('fs');
-const path = require('path');
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const BASE_URL = 'http://localhost:3000';
 const SCREENSHOTS_DIR = path.join(__dirname, '..', 'design_audit', 'screenshots');
